@@ -139,6 +139,22 @@ mod tests {
     fn empty_plan_run_fails() {
         assert_eq!(Plan::new().run(|_| Ok(())), Err(PlanError::EmptyPlan));
     }
+
+    #[test]
+    fn plan_len_and_is_empty() {
+        let mut p = Plan::new();
+        assert!(p.is_empty());
+        assert_eq!(p.len(), 0);
+        p.add_step("step1").unwrap();
+        assert!(!p.is_empty());
+        assert_eq!(p.len(), 1);
+    }
+
+    #[test]
+    fn component_name_returns_label() {
+        let c = Component::new();
+        assert_eq!(c.name(), "SigmaOS Component");
+    }
 }
 
 /// Backwards-compatible component handle (kept for existing callers/tests).
@@ -407,5 +423,55 @@ mod hook_pipeline_tests {
             hooks: vec![hook("a", &["ghost"], 0)],
         };
         assert!(matches!(cfg.plan(), Err(InitramfsError::NotFound(_))));
+    }
+
+    #[test]
+    fn manifest_returns_same_as_plan() {
+        let cfg = InitramfsConfig {
+            image: PathBuf::from("/tmp/i.img"),
+            compression: "zstd".into(),
+            kernel: None,
+            hooks: vec![hook("a", &[], 0)],
+        };
+        let plan = cfg.plan().unwrap();
+        let manifest = cfg.manifest().unwrap();
+        assert_eq!(plan.steps.len(), manifest.steps.len());
+        assert_eq!(plan.image, manifest.image);
+    }
+
+    #[test]
+    fn plan_json_serializes() {
+        let cfg = InitramfsConfig {
+            image: PathBuf::from("/tmp/i.img"),
+            compression: "zstd".into(),
+            kernel: None,
+            hooks: vec![hook("a", &[], 0)],
+        };
+        let plan = cfg.plan().unwrap();
+        let json = plan_json(&plan).unwrap();
+        assert!(json.contains("image"));
+        assert!(json.contains("compression"));
+        assert!(json.contains("steps"));
+    }
+
+    #[test]
+    fn load_from_toml() {
+        let toml_str = r#"
+image = "/tmp/test.img"
+compression = "zstd"
+
+[[hooks]]
+name = "a"
+depends = []
+order = 0
+"#;
+        let path = std::env::temp_dir().join("test-initramfs.toml");
+        std::fs::write(&path, toml_str).unwrap();
+        let cfg = InitramfsConfig::load(&path).unwrap();
+        assert_eq!(cfg.image, PathBuf::from("/tmp/test.img"));
+        assert_eq!(cfg.compression, "zstd");
+        assert_eq!(cfg.hooks.len(), 1);
+        assert_eq!(cfg.hooks[0].name, "a");
+        let _ = std::fs::remove_file(&path);
     }
 }
