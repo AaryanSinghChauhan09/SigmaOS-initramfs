@@ -454,6 +454,147 @@ mod hook_pipeline_tests {
         assert!(json.contains("steps"));
     }
 
+    fn cfg(hooks: Vec<Hook>) -> InitramfsConfig {
+        InitramfsConfig {
+            image: PathBuf::from("/tmp/i.img"),
+            compression: "zstd".into(),
+            kernel: None,
+            hooks,
+        }
+    }
+
+    #[test]
+    fn independent_hooks_sorted_by_order_then_name() {
+        // Same order -> alphabetical; different order -> order wins
+        let c = cfg(vec![
+            hook("zebra", &[], 1),
+            hook("alpha", &[], 0),
+            hook("mid", &[], 1),
+        ]);
+        let plan = c.plan().unwrap();
+        let names: Vec<&str> = plan.steps.iter().map(|s| s.hook.as_str()).collect();
+        assert_eq!(names, vec!["alpha", "mid", "zebra"]);
+    }
+
+    #[test]
+    fn diamond_dependency() {
+        let c = cfg(vec![
+            hook("top", &[], 0),
+            hook("left", &["top"], 0),
+            hook("right", &["top"], 0),
+            hook("bottom", &["left", "right"], 0),
+        ]);
+        let plan = c.plan().unwrap();
+        let names: Vec<&str> = plan.steps.iter().map(|s| s.hook.as_str()).collect();
+        assert_eq!(names[0], "top");
+        assert_eq!(names[3], "bottom");
+        assert!(names[1] == "left" && names[2] == "right" || names[1] == "right" && names[2] == "left");
+    }
+
+    #[test]
+    fn self_dependency_is_cycle() {
+        let c = cfg(vec![hook("a", &["a"], 0)]);
+        assert!(matches!(c.plan(), Err(InitramfsError::Cycle(_))));
+    }
+
+    #[test]
+    fn three_node_cycle_detected() {
+        let c = cfg(vec![
+            hook("a", &["c"], 0),
+            hook("b", &["a"], 0),
+            hook("c", &["b"], 0),
+        ]);
+        assert!(matches!(c.plan(), Err(InitramfsError::Cycle(_))));
+    }
+
+    #[test]
+    fn payload_propagates_to_build_step() {
+        let mut h = hook("base", &[], 0);
+        h.payload.modules = vec!["nvme".into(), "xhci_hcd".into()];
+        h.payload.binaries = vec!["/sbin/init".into()];
+        h.payload.files = vec![PathBuf::from("/etc/motd")];
+        h.payload.dirs = vec![PathBuf::from("/lib/firmware")];
+        let c = cfg(vec![h]);
+        let plan = c.plan().unwrap();
+        let step = &plan.steps[0];
+        assert_eq!(step.modules, vec!["nvme", "xhci_hcd"]);
+        assert_eq!(step.binaries, vec!["/sbin/init"]);
+        assert_eq!(step.files, vec![PathBuf::from("/etc/motd")]);
+        assert_eq!(step.dirs, vec![PathBuf::from("/lib/firmware")]);
+    }
+
+    #[test]
+    fn kernel_and_compression_preserved() {
+        let mut c = cfg(vec![hook("a", &[], 0)]);
+        c.kernel = Some("6.6".into());
+        c.compression = "gzip".into();
+        let plan = c.plan().unwrap();
+        assert_eq!(plan.kernel.as_deref(), Some("6.6"));
+        assert_eq!(plan.compression, "gzip");
+    }
+
+    #[test]
+    fn empty_hooks_yields_empty_plan() {
+        let c = cfg(vec![]);
+        let plan = c.plan().unwrap();
+        assert!(plan.steps.is_empty());
+        assert_eq!(plan.image, PathBuf::from("/tmp/i.img"));
+    }
+
+    #[test]
+    fn load_missing_file_io_error() {
+        let missing = std::env::temp_dir().join("definitely-not-here-initramfs.toml");
+        assert!(matches!(
+            InitramfsConfig::load(&missing),
+            Err(InitramfsError::Io(_))
+        ));
+    }
+
+    #[test]
+    fn load_invalid_toml_errors() {
+        let path = std::env::temp_dir().join("bad-initramfs.toml");
+        std::fs::write(&path, "this is = = not toml [[[").unwrap();
+        assert!(matches!(
+            InitramfsConfig::load(&path),
+            Err(InitramfsError::Toml(_))
+        ));
+        let _ = std::fs::remove_file(&path);
+    }
+
+    #[test]
+    fn load_full_hook_payload_from_toml() {
+        let toml_str = r#"
+image = "/tmp/full.img"
+compression = "xz"
+kernel = "6.6"
+
+[[hooks]]
+name = "base"
+depends = []
+order = 0
+
+[hooks.payload]
+modules = ["nvme"]
+binaries = ["/bin/busybox"]
+files = ["/etc/inittab"]
+dirs = ["/usr/lib"]
+
+[[hooks]]
+name = "net"
+depends = ["base"]
+order = 1
+"#;
+        let path = std::env::temp_dir().join("full-initramfs.toml");
+        std::fs::write(&path, toml_str).unwrap();
+        let c = InitramfsConfig::load(&path).unwrap();
+        assert_eq!(c.kernel.as_deref(), Some("6.6"));
+        let plan = c.plan().unwrap();
+        let names: Vec<&str> = plan.steps.iter().map(|s| s.hook.as_str()).collect();
+        assert_eq!(names, vec!["base", "net"]);
+        assert_eq!(plan.steps[0].modules, vec!["nvme"]);
+        let _ = std::fs::remove_file(&path);
+    }
+
     #[test]
     fn load_from_toml() {
         let toml_str = r#"
