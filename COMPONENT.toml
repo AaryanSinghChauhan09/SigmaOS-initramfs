@@ -1,5 +1,12 @@
+# ---
+# schema: .sigmaos-component JSON schema (see https://example.com/sigmaos-component-spec)
+# ---
+
 [component]
-name = "SigmaOS-initramfs"
+name = "sigmaos-initramfs"
+kind = "init"
+version = "0.1.0"
+format = "source"
 tier = 2
 stability = "beta"
 language = "rust"
