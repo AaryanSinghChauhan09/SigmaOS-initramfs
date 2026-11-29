@@ -1,23 +1,28 @@
 # ---
-# schema: .sigmaos-component JSON schema (see https://example.com/sigmaos-component-spec)
+# schema: .sigmaos-component JSON schema
 # ---
 
 [component]
 name = "sigmaos-initramfs"
-kind = "init"
+kind = "init_system"
 version = "0.1.0"
 format = "source"
-tier = 2
-stability = "beta"
-language = "rust"
+id = "sigmaos-initramfs"
+license = "GPL-3.0-or-later"
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
 description = "GitHub description is a placeholder; component scope remains unclassified."
-upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["init_system"]
 depends_on = []
 
 [maturity]
-status = "Implemented"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Stable"
+test_evidence = "Unit tests passing"
+next_milestone = "Integration testing"
+
+# ---
