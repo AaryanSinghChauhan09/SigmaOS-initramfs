@@ -14,7 +14,7 @@ license = "GPL-3.0-or-later"
 category = "sigmaos"
 branch = "main"
 docs = "github-wiki"
-description = "GitHub description is a placeholder; component scope remains unclassified."
+description = "SigmaOS-initramfs — SigmaOS initramfs component following standard Linux initramfs conventions."
 
 [contract]
 provides = ["init_system"]
