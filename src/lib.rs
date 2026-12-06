@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-initramfs — SigmaOS initramfs component following standard Linux initramfs conventions.
 //!
 //! Ordered execution plan: validated steps executed fail-fast, first error aborts.
