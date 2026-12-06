@@ -488,7 +488,9 @@ mod hook_pipeline_tests {
         let names: Vec<&str> = plan.steps.iter().map(|s| s.hook.as_str()).collect();
         assert_eq!(names[0], "top");
         assert_eq!(names[3], "bottom");
-        assert!(names[1] == "left" && names[2] == "right" || names[1] == "right" && names[2] == "left");
+        assert!(
+            names[1] == "left" && names[2] == "right" || names[1] == "right" && names[2] == "left"
+        );
     }
 
     #[test]

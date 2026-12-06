@@ -170,7 +170,6 @@ fn write_header(
     ] {
         out.extend_from_slice(format!("{field:08x}").as_bytes());
     }
-    out.push(0);
     Ok(())
 }
 
