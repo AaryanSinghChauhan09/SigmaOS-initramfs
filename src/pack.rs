@@ -72,7 +72,9 @@ fn collect_dir(
     count: &mut usize,
 ) -> Result<(), PackError> {
     // Deterministic order: sort directory entries by file name.
-    let mut children: Vec<PathBuf> = fs::read_dir(dir)?.map(|e| e.unwrap().path()).collect();
+    let mut children: Vec<PathBuf> = fs::read_dir(dir)?
+        .map(|entry| entry.map(|entry| entry.path()))
+        .collect::<Result<_, _>>()?;
     children.sort();
     for child in children {
         let rel = child.strip_prefix(root).unwrap();

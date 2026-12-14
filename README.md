@@ -8,6 +8,10 @@ Initramfs builder with two layers:
   deterministic topological ordering, cycle/missing-dependency
   detection, and JSON build plans for `sigmaos-rebuild`.
 
+The archive writer accepts normalized relative paths only. Packing reports
+filesystem read errors directly, and entries larger than the `newc` format
+can represent are rejected instead of being truncated.
+
 ## Usage
 
 ```sh

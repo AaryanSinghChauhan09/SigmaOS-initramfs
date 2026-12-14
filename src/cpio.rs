@@ -72,6 +72,8 @@ pub enum CpioError {
     BadPath(String),
     /// Duplicate archive path.
     DuplicatePath(String),
+    /// An archive field cannot be represented by the `newc` 32-bit format.
+    FieldTooLarge(String),
     /// Write failed.
     Io(String),
 }
@@ -81,6 +83,9 @@ impl fmt::Display for CpioError {
         match self {
             CpioError::BadPath(p) => write!(f, "bad cpio path: {p}"),
             CpioError::DuplicatePath(p) => write!(f, "duplicate cpio path: {p}"),
+            CpioError::FieldTooLarge(field) => {
+                write!(f, "cpio field exceeds format limit: {field}")
+            }
             CpioError::Io(m) => write!(f, "cpio write error: {m}"),
         }
     }
@@ -127,7 +132,9 @@ impl InitramfsBuilder {
         let mut ino: u32 = 1;
         for e in &self.entries {
             write_entry(&mut out, ino, e)?;
-            ino += 1;
+            ino = ino
+                .checked_add(1)
+                .ok_or_else(|| CpioError::FieldTooLarge("inode number".into()))?;
         }
         // Trailer: namesize covers "TRAILER!!!\0" = 11 bytes.
         write_header(&mut out, ino, mode::REG_0644, 0, 0, 1, 0, 0, 0, 0, 0, 11)?;
@@ -140,7 +147,9 @@ impl InitramfsBuilder {
 fn validate_path(path: &str) -> Result<(), CpioError> {
     if path.is_empty()
         || path.starts_with('/')
-        || path.split('/').any(|c| c == "..")
+        || path
+            .split('/')
+            .any(|c| c.is_empty() || c == "." || c == "..")
         || path.contains('\0')
     {
         return Err(CpioError::BadPath(path.to_string()));
@@ -174,20 +183,17 @@ fn write_header(
 }
 
 fn write_entry(out: &mut Vec<u8>, ino: u32, e: &CpioEntry) -> Result<(), CpioError> {
-    let namesize = e.path.len() as u32 + 1; // + NUL
+    let name_len = e
+        .path
+        .len()
+        .checked_add(1)
+        .ok_or_else(|| CpioError::FieldTooLarge("pathname length".into()))?;
+    let namesize =
+        u32::try_from(name_len).map_err(|_| CpioError::FieldTooLarge("pathname length".into()))?;
+    let filesize =
+        u32::try_from(e.data.len()).map_err(|_| CpioError::FieldTooLarge("file size".into()))?;
     write_header(
-        out,
-        ino,
-        e.mode,
-        e.uid,
-        e.gid,
-        1,
-        e.data.len() as u32,
-        0,
-        0,
-        0,
-        0,
-        namesize,
+        out, ino, e.mode, e.uid, e.gid, 1, filesize, 0, 0, 0, 0, namesize,
     )?;
     out.extend_from_slice(e.path.as_bytes());
     out.push(0);
