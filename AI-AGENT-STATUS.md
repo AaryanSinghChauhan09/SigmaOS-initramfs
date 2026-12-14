@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-initramfs
 - **Description:** (no description)
-- **Implementation:** Rust crate — 4 source file(s), ~1087 LOC
+- **Implementation:** Rust crate — 4 source file(s), ~1095 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: add STATUS.md with status, connections, AI rules, and roadmap (2026-12-08)
+- **Last commit:** fix(initramfs): cpio/pack handling and dependency hygiene (2026-12-14)
 - **Working tree:** clean
 
 ## Connection status
