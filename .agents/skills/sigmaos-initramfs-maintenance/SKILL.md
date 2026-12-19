@@ -1,6 +1,6 @@
 ---
 name: sigmaos-initramfs-maintenance
-description: Maintain SigmaOS-initramfs (sigmaos): Maintain SigmaOS-initramfs implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-initramfs (sigmaos): Maintain SigmaOS-initramfs implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-initramfs Maintenance & Parity Skill
