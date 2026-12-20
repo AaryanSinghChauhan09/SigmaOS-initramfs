@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** GitHub description is a placeholder; component scope remains unclassified.
+- **Description:** SigmaOS-initramfs — SigmaOS initramfs component following standard Linux initramfs conventions.
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `sigmaos-initramfs` · Version `0.1.0` · Kind `init_system` · Category `sigmaos`
 - **Declared Maturity:** `Stable` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
