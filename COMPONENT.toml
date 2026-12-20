@@ -14,7 +14,7 @@ license = "GPL-3.0-or-later"
 category = "sigmaos"
 branch = "main"
 docs = "github-wiki"
-description = "SigmaOS-initramfs — SigmaOS initramfs component following standard Linux initramfs conventions."
+description = "Initramfs builder with `cpio`/`pack` image generation plus a"
 
 [contract]
 provides = ["init_system"]
