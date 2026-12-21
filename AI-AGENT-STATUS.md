@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 4 source file(s), ~1097 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: replace placeholder descriptions with real component descriptions (2026-12-20)
+- **Last commit:** docs: fix broken See-Also links to nonexistent repos (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
