@@ -14,7 +14,7 @@ license = "GPL-3.0-or-later"
 category = "sigmaos"
 branch = "main"
 docs = "github-wiki"
-description = "Initramfs builder with `cpio`/`pack` image generation plus a"
+description = "Initramfs builder with cpio/pack image generation plus a hook planner"
 
 [contract]
 provides = ["init_system"]

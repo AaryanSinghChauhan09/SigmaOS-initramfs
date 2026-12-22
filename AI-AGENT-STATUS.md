@@ -7,7 +7,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-initramfs
-- **Description:** Initramfs builder with `cpio`/`pack` image generation plus a
+- **Description:** Initramfs builder with cpio/pack image generation plus a hook planner
 - **Implementation:** Rust — 5 source file(s), ~1114 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2

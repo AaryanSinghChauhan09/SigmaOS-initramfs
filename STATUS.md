@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS-initramfs — SigmaOS initramfs component following standard Linux initramfs conventions.
+- **Description:** Initramfs builder with cpio/pack image generation plus a hook planner
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `sigmaos-initramfs` · Version `0.1.0` · Kind `init_system` · Category `sigmaos`
 - **Declared Maturity:** `Stable` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

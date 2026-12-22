@@ -1,6 +1,6 @@
 # SigmaOS Initramfs
 
-Initramfs builder with `cpio`/`pack` image generation plus a
+Initramfs builder with cpio/pack image generation plus a hook planner
 mkinitcpio-style hook pipeline for kernel modules, binaries, and files.
 
 ## Capabilities
