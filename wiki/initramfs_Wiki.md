@@ -4,7 +4,7 @@ SigmaOS-initramfs — SigmaOS initramfs component following standard Linux initr
 
 ## Component contract
 
-- **Provides:** init_system
+- **Provides:** `init_system`
 - **Maturity:** Stable
 
 ## Engineering principles
