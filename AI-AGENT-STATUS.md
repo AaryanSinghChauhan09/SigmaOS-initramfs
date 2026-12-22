@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 5 source file(s), ~1114 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(status): add generated What's-next block (maturity + milestone) (2026-12-21)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs: fix See Also links to match link targets and add descriptions (2026-12-22)
+- **Working tree:** clean
 
 ## Connection status
 
