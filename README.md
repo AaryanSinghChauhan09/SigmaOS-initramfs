@@ -49,6 +49,12 @@ modules = ["nvme", "xhci_hcd", "ext4"]
 
 Part of the SigmaOS multi-repository component ecosystem.
 
+## What's next
+
+- Declared next milestone: Integration testing
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 Related SigmaOS **Core System** repositories:
