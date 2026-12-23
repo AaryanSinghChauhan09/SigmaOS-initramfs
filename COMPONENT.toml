@@ -8,6 +8,7 @@ kind = "init_system"
 version = "0.1.0"
 format = "source"
 id = "sigmaos-initramfs"
+language = "rust"
 license = "GPL-3.0-or-later"
 
 description = "Initramfs builder with cpio/pack image generation plus a hook planner"
