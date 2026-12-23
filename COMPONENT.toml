@@ -3,7 +3,7 @@
 # ---
 
 [component]
-name = "sigmaos-initramfs"
+name = "SigmaOS-initramfs"
 kind = "init_system"
 version = "0.1.0"
 format = "source"
