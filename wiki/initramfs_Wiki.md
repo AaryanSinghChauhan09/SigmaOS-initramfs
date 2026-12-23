@@ -1,6 +1,6 @@
 # SigmaOS-initramfs Component Wiki
 
-SigmaOS-initramfs — SigmaOS initramfs component following standard Linux initramfs conventions
+Initramfs builder with cpio/pack image generation plus a hook planner
 
 ## Component contract
 

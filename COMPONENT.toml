@@ -10,6 +10,8 @@ format = "source"
 id = "sigmaos-initramfs"
 license = "GPL-3.0-or-later"
 
+description = "Initramfs builder with cpio/pack image generation plus a hook planner"
+
 [component.metadata]
 category = "sigmaos"
 branch = "main"
