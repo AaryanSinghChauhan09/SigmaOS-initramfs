@@ -11,17 +11,6 @@ pub mod pack;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn component_name_returns_label() {
-        let c = Component::new();
-        assert_eq!(c.name(), "SigmaOS Component");
-    }
-}
-
 /// Backwards-compatible component handle (kept for existing callers/tests).
 #[derive(Debug, Default)]
 pub struct Component {
@@ -481,5 +470,16 @@ order = 0
         assert_eq!(cfg.hooks.len(), 1);
         assert_eq!(cfg.hooks[0].name, "a");
         let _ = std::fs::remove_file(&path);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn component_name_returns_label() {
+        let c = Component::new();
+        assert_eq!(c.name(), "SigmaOS Component");
     }
 }
