@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Initramfs builder with cpio/pack image generation plus a hook planner
- Initramfs builder with cpio/pack image generation plus a hook planner
+ SigmaOS component: Initramfs builder with cpio/pack image generation plus a hook planner
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
